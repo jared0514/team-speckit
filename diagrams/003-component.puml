@@ -1,0 +1,25 @@
+@startuml
+title 003 / 結果與原表回填 — 元件與權限
+skinparam defaultFontName Microsoft JhengHei
+skinparam componentStyle rectangle
+skinparam shadowing false
+top to bottom direction
+actor 老師 as Teacher
+actor "同場學生" as Student
+component "課堂網頁與 FastAPI\n角色與活動授權" as API
+component "002 Store\n活動階段、條件式結果與勝方" as Store
+component "003 export_winners\n結構核對及整批更新" as Export
+component "001 parse_notes ＋ SheetGateway\n重讀原表及動態定位" as Gateway
+database "原 Google Sheets 工作表\n或本機練習表" as Sheet
+Teacher --> API : 查看結果／要求回填
+Student --> API : 查看本場結果
+API --> Store : 依角色取狀態；僅 closed 可匯出
+API --> Export : 老師授權、匯入映射與勝方
+Export --> Gateway : 核對來源與題格／只寫目標格
+Gateway --> Sheet : 讀取與單批文字更新
+note right of Export
+R-04、R-05 由角色投影決定可見結果
+R-06 使用 002 的得勝序位
+R-07 寫入前先檢查整批
+end note
+@enduml
