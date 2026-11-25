@@ -16,15 +16,15 @@ Store -> DB : 鎖定／ready → open／提交
 S -> API : 任一組送出題號與答案
 API -> Store : submit(活動, 已驗證組別, 題號, 答案)
 Store -> DB : BEGIN IMMEDIATE；核對活動、組別、題號
-alt 活動已關閉
-  Store --> API : 狀態衝突
-else 該組首次有效提交
+alt 該組已有逐字相同的答案
+  Store --> API : 開放中或已結束，回本組原收據
+else 該組已有不同答案
+  Store --> API : 衝突，保留原答
+else 活動未開放或已關閉
+  Store --> API : 狀態衝突，拒收新答
+else 開放中首次有效提交
   Store -> DB : 唯一鍵新增，配置序號，COMMIT
   Store --> API : 本組收據
-else 同組相同內容重送
-  Store --> API : 原收據
-else 同組改答
-  Store --> API : 衝突，保留原答案
 end
 note over Store,DB
 其他組提交與老師關閉爭取同一寫入鎖。
