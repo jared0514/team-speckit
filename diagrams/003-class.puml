@@ -1,0 +1,43 @@
+@startuml
+title 003 / 結算與回填 — 提供者與消費者
+skinparam defaultFontName Microsoft JhengHei
+skinparam shadowing false
+hide empty members
+class Store <<002>> {
+  state(activity_id, team)
+  export_data(activity_id)
+}
+class "Mapping" as Map <<資料契約>> {
+  source / reference / sheet_title
+  questions[]: id, prompt, row, col, original
+}
+class "Winner" as Win <<資料契約>> {
+  question_id / team / answer
+}
+class "classroom.export" as Exp <<Python module>> {
+  export_winners(gateway, mapping, winners)
+}
+class "classroom.sheets" as Parse <<001 module>> {
+  parse_notes(snapshot)
+}
+class SheetGateway <<001>> {
+  read(source, reference)
+  write(snapshot, updates)
+}
+class SheetSnapshot <<001>> {
+  source / reference / title / grid
+}
+class "回填收據" as Receipt <<資料契約>> {
+  written: 本次寫入格數
+  unchanged: 既有相同答案格數
+}
+Store ..> Map : 傳回匯入映射
+Store ..> Win : 提供 closed 勝方
+Exp ..> Map : 比對題號、題文與座標
+Exp ..> Win : 對照得勝答案
+Exp ..> Parse
+Exp ..> SheetGateway
+SheetGateway ..> SheetSnapshot
+Parse ..> Map : 重新辨識
+Exp ..> Receipt
+@enduml

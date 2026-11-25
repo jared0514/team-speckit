@@ -1,0 +1,46 @@
+@startuml
+title 003 / 老師將已結束的搶答寫回原表
+skinparam defaultFontName Microsoft JhengHei
+skinparam shadowing false
+autonumber
+actor 老師 as T
+participant "FastAPI" as A
+participant "002 Store" as S
+participant "003 export_winners" as E
+participant "001 Sheets" as G
+T -> A : 要求回填本場
+alt 身分未通過或角色為學生
+  A --> T : 拒絕存取
+else 老師
+  A -> S : export_data(activity_id)
+  alt 活動尚未結束
+    S --> A : 階段衝突
+    A --> T : 結束後才可回填
+  else 已結束
+    S --> A : 原表映射、逐題得勝答案
+    A -> E : export_winners(gateway, mapping, winners)
+    E -> G : read(source, reference) 與 parse_notes
+    alt 權限不足或來源失效
+      G --> E : 錯誤
+      E --> A : 可處理的錯誤
+    else 已讀到原表
+      E -> E : 核對來源、各題與目標格；組合整批文字更新
+      alt 結構或目標值衝突
+        E --> A : 停止，零格寫入
+      else 全部目標已相同或無得勝題
+        E --> A : written = 0
+      else 有待寫格
+        E -> G : write(snapshot, updates)
+        alt 原表接受更新
+          G --> E : 成功
+          E --> A : written、unchanged
+        else 編輯權限不足或連線失敗
+          G --> E : 錯誤
+          E --> A : 呈現原因；重試須重新檢查
+        end
+      end
+    end
+    A --> T : 顯示回填結果或可處理原因
+  end
+end
+@enduml
