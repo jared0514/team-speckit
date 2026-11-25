@@ -1,0 +1,27 @@
+@startuml
+title 002 · 分組搶答的角色與資料邊界
+top to bottom direction
+skinparam defaultFontName Microsoft JhengHei
+skinparam backgroundColor #FCFBF7
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam ArrowColor #3F6762
+skinparam componentBackgroundColor #EDF5EF
+actor "老師" as Teacher
+actor "學生組別" as Student
+component "老師頁面" as TeachUI
+component "學生頁面" as StudUI
+component "FastAPI\n驗證老師或活動組碼" as API
+component "Store\n活動狀態、受理、角色投影" as Store
+database "SQLite\n活動、組別與提交" as DB
+component "001 · 學習單映射" as F1 #FCEECB
+component "003 · 勝方回填" as F3 #FCEECB
+Teacher --> TeachUI
+Student --> StudUI
+TeachUI --> API : 開始／結束／查進度
+StudUI --> API : 加入／送答／查本組
+API --> Store : 使用已驗證的組別
+F1 --> Store : 匯入時保存映射
+Store --> DB : 原子更新、讀取快照
+Store --> F3 : closed 的映射與 winners
+@enduml

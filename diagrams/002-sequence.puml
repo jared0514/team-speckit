@@ -1,0 +1,41 @@
+@startuml
+title 002 · 送答與結束的受理順序
+skinparam defaultFontName Microsoft JhengHei
+skinparam backgroundColor #FCFBF7
+skinparam shadowing false
+skinparam sequenceArrowColor #345C55
+skinparam participantBackgroundColor #EDF5EF
+actor "老師" as T
+actor "A／B 組" as S
+participant "角色驗證 API" as API
+participant "Store" as Store
+database "SQLite" as DB
+T -> API : 開始活動
+API -> Store : transition(open)
+Store -> DB : 鎖定／ready → open／提交
+S -> API : 任一組送出題號與答案
+API -> Store : submit(活動, 已驗證組別, 題號, 答案)
+Store -> DB : BEGIN IMMEDIATE；核對活動、組別、題號
+alt 活動已關閉
+  Store --> API : 狀態衝突
+else 該組首次有效提交
+  Store -> DB : 唯一鍵新增，配置序號，COMMIT
+  Store --> API : 本組收據
+else 同組相同內容重送
+  Store --> API : 原收據
+else 同組改答
+  Store --> API : 衝突，保留原答案
+end
+note over Store,DB
+其他組提交與老師關閉爭取同一寫入鎖。
+先完成關閉後，新答案會被拒收。
+end note
+T -> API : 結束活動
+API -> Store : transition(closed)
+Store -> DB : 鎖定／open → closed／提交
+S -> API : 輪詢活動
+API -> Store : state(活動, 本組)
+Store -> DB : 讀取同一快照，每題取最早受理者
+Store --> API : 結束後的 winners 及本組作答
+API --> S : 顯示結果
+@enduml

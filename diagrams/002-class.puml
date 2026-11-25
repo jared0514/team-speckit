@@ -1,0 +1,49 @@
+@startuml
+title 002 · 活動與有效提交
+skinparam defaultFontName Microsoft JhengHei
+skinparam backgroundColor #FCFBF7
+skinparam shadowing false
+skinparam ArrowColor #3F6762
+skinparam classBackgroundColor #EDF5EF
+hide empty members
+class Store {
+ +create_activity(title, mapping, team_names)
+ +list_activities()
+ +find_team(code)
+ +state(activity_id, team)
+ +transition(activity_id, target)
+ +submit(activity_id, team, question_id, answer)
+ +export_data(activity_id)
+}
+class "活動" as Activity <<資料>> {
+ id
+ title
+ stage : ready / open / closed
+ mapping : 001 原始映射
+}
+class "組別" as Team <<資料>> {
+ activity_id
+ name
+ code
+}
+class "有效提交" as Submission <<資料>> {
+ sequence
+ question_id
+ team
+ answer
+}
+class "得勝結果" as Winner <<投影契約>> {
+ question_id
+ team
+ answer
+}
+Store ..> Activity
+Activity "1" *-- "1..*" Team
+Activity "1" *-- "0..*" Submission
+Team "1" -- "0..*" Submission
+Submission ..> Winner : 每題最小 sequence
+note bottom of Submission
+組合唯一：活動、組別、題號。
+學生收據只含 question_id、answer。
+end note
+@enduml
