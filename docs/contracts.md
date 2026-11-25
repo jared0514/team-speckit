@@ -8,6 +8,8 @@
 
 ## 002 提供活動與得勝結果，003 使用
 
+每份 Snapshot 另含 `formula_cells: set[tuple[int,int]]`（預設空集合），以 Google `userEnteredValue.formulaValue` 辨識真正公式。每題另存 `original_is_formula: bool`。舊 mapping 缺欄位時預設 false。以等號開頭的學生答案以純文字寫入並保留原文。
+
 `src/classroom/store.py` 的 `Store(path: Path)` 自行初始化 SQLite。公開方法如下。所有 ID 型別除活動 id（int）外皆為字串。階段字串為 ready、open、closed。
 
 | 方法 | 結果 |
@@ -17,10 +19,10 @@
 | find_team(code) | 回傳 (activity_id, team_name)，無效碼拋 AppError(401, ...)。 |
 | state(activity_id, team=None) | 所有角色有 id、title、stage、questions（只含 id）、winners。老師另有 teams（name、code）、submissions（question_id、team、answer、sequence）、source、sheet_title。學生另有 team（本組名）、mine（question_id、answer）。open/ready 的 winners 是空陣列，學生 API 不含他組數量、收據排名、原始題表、名單或其他碼。closed 的 winners 元素為 question_id、team、answer，依題目順序，缺答略過。 |
 | transition(activity_id, target) | 僅 ready→open→closed，失敗拋 409。 |
-| submit(activity_id, team, question_id, answer) | 回傳 {question_id,answer}。相同重送於開放期取原收據，更動已送答案回 409，空白/無效題號拒收。所有新提交與結束於資料庫交易中排序。 |
+| submit(activity_id, team, question_id, answer) | 回傳 {question_id,answer}。同組同題重送逐字相同的答案，包括結束後，仍取得自己的原收據。結束後新答、修改已送答案回 409，空白或無效題號拒收。所有新提交與結束於資料庫交易中排序。 |
 | export_data(activity_id) | 僅 closed，回傳 (mapping, winners)，兩者都用上述資料契約。 |
 
-`src/classroom/export.py` 的 `export_winners(gateway, mapping, winners) -> dict` 在重讀及完整預檢通過後才送出一批更新。保護未得勝格與第三方已更動值；既有目標值與得勝答案相同視為已完成；原有公式保護，避免覆寫。回傳 `{"written":整數,"unchanged":整數}`。匯出權限與活動階段由 API 與 Store 把關。
+`src/classroom/export.py` 的 `export_winners(gateway, mapping, winners) -> dict` 依原題順序檢查最早受理的答案。當前真正公式一律保護。當前已為完全相同的純文字計為 unchanged。只有匯入時與本次重讀均為空白且非公式的目標格可以新增。任一目標衝突或題目結構有異，整批拒絕並說明原因。預檢通過才送一批更新，只動有得勝者的目標格。回傳 `{"written":整數,"unchanged":整數}`。Google 預檢與寫入間請暫停人工編輯。逾時後重新讀取才判斷是否重試。匯出權限與活動階段由 API 與 Store 把關。
 
 ## 主開發代理維護的 Web 接口
 
