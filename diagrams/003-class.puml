@@ -9,7 +9,7 @@ class Store <<002>> {
 }
 class "Mapping" as Map <<資料契約>> {
   source / reference / sheet_title
-  questions[]: id, prompt, row, col, original
+  questions[]: id, prompt, row, col, original, original_is_formula
 }
 class "Winner" as Win <<資料契約>> {
   question_id / team / answer
@@ -25,7 +25,7 @@ class SheetGateway <<001>> {
   write(snapshot, updates)
 }
 class SheetSnapshot <<001>> {
-  source / reference / title / grid
+  source / reference / title / grid / formula_cells
 }
 class "回填收據" as Receipt <<資料契約>> {
   written: 本次寫入格數
