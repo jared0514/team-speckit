@@ -1,0 +1,22 @@
+@startuml
+title 001 · 匯入單題學習單 (R-01, R-02, R-07)
+skinparam defaultFontName Microsoft JhengHei
+skinparam componentStyle rectangle
+skinparam shadowing false
+actor "老師" as teacher
+component "老師 API\n認證及建立活動" as api
+component "SheetGateway\n辨認來源與指定分頁" as gateway
+cloud "Google Sheets" as google
+database "本機練習副本" as demo
+component "parse_notes\n辨識表頭、題號與作答格" as parser
+database "002 · Store\n活動的題格映射" as store
+component "003 · 結果回填" as export
+teacher --> api : 輸入來源
+api --> gateway : read
+gateway --> google : OAuth 讀取
+gateway --> demo : 讀取練習表
+api --> parser : SheetSnapshot
+api --> store : 儲存題格映射
+export --> store : 取回映射
+export --> gateway : 重讀同一分頁
+@enduml

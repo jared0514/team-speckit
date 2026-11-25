@@ -1,0 +1,31 @@
+@startuml
+title 001 · 匯入指定工作表 (R-01, R-02)
+skinparam defaultFontName Microsoft JhengHei
+skinparam shadowing false
+actor "老師／學生" as who
+participant "老師 API" as api
+participant "SheetGateway" as gw
+participant "parse_notes" as parse
+database "002 · Store" as db
+who -> api : 提交匯入要求
+alt 身分無效或為學生
+  api --> who : 拒絕匯入
+else 老師
+  api -> gw : read(source, reference)
+  alt 無授權／分頁不存在
+    gw --> api : 明確錯誤
+    api --> who : 調整來源或授權後重試
+  else 已取得分頁
+    gw --> api : SheetSnapshot（標準化來源）
+    api -> parse : 辨識唯一表頭與單題列
+    alt 資料模糊或為題組
+      parse --> api : 格式錯誤
+      api --> who : 調整題表後重試
+    else 可唯一定位
+      parse --> api : mapping + questions
+      api -> db : create_activity(..., mapping, ...)
+      api --> who : 工作表名稱、題數與題號
+    end
+  end
+end
+@enduml
