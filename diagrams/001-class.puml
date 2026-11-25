@@ -1,0 +1,35 @@
+@startuml
+title 001 · 題格映射契約 (R-02, D-03)
+skinparam defaultFontName Microsoft JhengHei
+skinparam shadowing false
+class SheetGateway {
+  +new_demo(layout)
+  +read(source, reference)
+  +write(snapshot, updates)
+}
+class SheetSnapshot {
+  source
+  reference
+  title
+  grid
+}
+class "parse_notes" as Parser <<function>>
+class "Mapping" as Mapping <<dict>> {
+  source
+  reference
+  sheet_title
+}
+class "QuestionSlot" as Slot <<dict>> {
+  id, prompt
+  row, col
+  original
+}
+class "002 · Store" as Store
+class "003 · export_winners" as Export <<function>>
+SheetGateway ..> SheetSnapshot : 建立
+Parser ..> SheetSnapshot : 讀取
+Parser ..> Mapping : 產出
+Mapping "1" *-- "1..*" Slot : questions
+Store ..> Mapping : 保存
+Export ..> Mapping : 比對
+@enduml
