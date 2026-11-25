@@ -12,6 +12,7 @@ class SheetSnapshot {
   reference
   title
   grid
+  formula_cells
 }
 class "parse_notes" as Parser <<function>>
 class "Mapping" as Mapping <<dict>> {
@@ -23,6 +24,7 @@ class "QuestionSlot" as Slot <<dict>> {
   id, prompt
   row, col
   original
+  original_is_formula
 }
 class "002 · Store" as Store
 class "003 · export_winners" as Export <<function>>
