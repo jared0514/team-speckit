@@ -37,3 +37,7 @@ Repo
 這輪一起授權，我會把 Desktop OAuth 檔放到 team-speckit\.secrets\credentials.json
 
 以上屬使用者指示。課堂工作表內容、憑證及登入碼不納入對話交件。
+
+## 續作與 Git（使用者原文）
+
+繼續執行動作  為每次token使用量達上限設斷點(有辦法達成嗎 從上次中斷地方開始做)       記得產品負責人agent的speckit vibe coding對話開發紀錄都須保存 讓我交AI對話紀錄、實作方法 並且你是每個feature皆有git嗎
