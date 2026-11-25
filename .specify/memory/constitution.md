@@ -1,50 +1,32 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# 課堂搶答系統 Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. 需求與決策可追溯
+每一項可見行為 MUST 對應 docs/acceptance.md 的 R 編號。D-01 至 D-04 是本組用來實作的暫定規則，跨組確認由真人記錄。產品負責人代理提出指令、釐清日常規則並審查證據。涉及勝負、權限或跨組格式的變更須呈報使用者。
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Design-First with PlantUML
+每個 feature 在 Specify 階段 MUST 把組件圖、類別圖、時序圖的 .puml 放在根目錄 diagrams/，以 PlantUML CLI 將 PNG 寫入同目錄。Plan 逐圖對照元件、資料及錯誤路徑。Implement 後以程式位置及測試核對三種圖；如設計改動，記錄原因並重新產圖。
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. 伺服器決定身分、階段與名次
+老師與組別的認證由伺服器執行。開放期間學生只能取得本組作答。狀態檢查、唯一性與順位必須在同一交易中生效，確保重送、並行及結束競態有可驗證結果。
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. 尊重工作表與憑證
+每次動態辨識題目和答案格，保存來源、工作表 ID 與對應資訊。只回填得勝答案到通過重驗的目標格。Google 憑證、token、老師與學生的登入碼均不得進入 Git、測試報告與繳交紀錄。
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. 以可重現證據交付
+每個功能有可獨立操作的情境、負向案例及檔案契約；在 src/ 實作，specs/ 依 feature 保存規格、計畫與任務。明確標示自動化測試、實際 Google API、代理瀏覽器操作及真人驗收各自的執行者與結果。
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## 課堂限制
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+交付以單題 Guided Notes 與本機環境為基線。保留原表的非目標資料及格式。學生與老師的操作可在同機多個分頁展示。預設每秒同步，人工驗收目標為本機三秒內顯示階段改變。
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## 開發與教學
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+產品負責人代理發出階段指令，主開發代理保存原文與處理結果。每一階段向使用者說明檔案、原因、命令、成功判準及未完成項。三個 feature 的共用契約先一起審查，再分工實作。人工驗收由實際組員進行。
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+修訂記錄原因與受影響的需求、圖表及驗收案例。架構原則的相容新增採 minor，文字修補採 patch，移除或不相容更動採 major。正式提交前檢查規格、程式、圖表、Demo 及真實分工。此版為專案代理依課程文件採用的首版，沒有代簽真人或另一小組的確認。
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified (project baseline)**: 2026-11-25 | **Last Amended**: 2026-11-25

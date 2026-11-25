@@ -1,0 +1,12 @@
+# SpecKit 開發斷點
+
+本檔與 Git 歷史一起使用。額度可能在任意指令前後耗盡，系統無法保證在精確的 token 門檻執行回呼。每個可驗證階段、代理交接、通過測試或發現阻礙時主動保存；恢復時先比對磁碟、分支與實際測試結果。
+
+## CP01 · 恢復原先的 Specify 工作
+
+- 已確認憲章、三個 feature 的 spec 與 requirements checklist、共用契約，以及產品負責人原文 01–05。基底 commit 為 b5a8189。
+- 斷點時沒有應用程式實作。001 的 PNG 待確認或重繪；002、003 各有三份 PNG。
+- 下一步：以 PlantUML CLI 重繪九圖並核對；逐 feature 建立 design commit，讓產品負責人審查，再進 Plan/Tasks/Analyze。
+- 角色分工：產品負責人代理的輸入與回覆在 [逐字紀錄](evidence/02-owner-transcript.md)。實作者、QA、使用者人工驗收分開列名。
+- 恢復命令：`git status --short --branch`、`git branch -avv`、`git log --graph --decorate --oneline --all -20`、`git worktree list`。
+- 尚需核實：Google 桌面 OAuth 的本機授權、兩組真人一致性、最後 Demo 與交件。不要把尚未執行的人工工作標為完成。
