@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>老師控台 · 答席</title><link rel="stylesheet" href="/static/styles.css"><script defer src="/static/app.js"></script></head>
+<body data-role="teacher"><a class="skip" href="#main">跳至主要內容</a><header class="topbar"><nav class="frame"><a class="brand" href="/" aria-label="答席首頁"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span>答席</a><span class="divider"></span><span class="context">老師控台</span><button class="exit plain" type="button" id="logout" hidden>登出</button></nav></header>
+<main id="main" class="frame"><div id="message" class="notice" role="status" aria-live="polite" hidden></div><section class="login panel" id="login"><h1>老師控台</h1><p class="sub">輸入本機啟動時提供的老師金鑰。</p>
+<form id="loginForm"><label for="credential">老師金鑰</label><input id="credential" required type="password" autocomplete="off" spellcheck="false"><button class="primary" type="submit">登入控台</button></form></section>
+<section id="dashboard" hidden><div class="heading"><div><h1>老師控台</h1><p class="sub">管理學習單與各組搶答進度。</p></div><button id="newActivity" class="primary" type="button">建立活動</button></div>
+<div id="createPanel" class="panel" hidden><h2>建立活動</h2><form id="createForm" class="formgrid"><div><label for="title">活動名稱</label><input id="title" required placeholder="例如：計算機概論" maxlength="100"></div>
+<div><label for="source">學習單來源</label><select id="source"><option value="google">Google Sheets</option><option value="demo-basic">本機練習表 · 標準版</option><option value="demo-shifted">本機練習表 · 移動列欄版</option></select></div>
+<div id="urlField" class="wide"><label for="reference">Google Sheets 網址</label><input id="reference" type="url" required placeholder="https://docs.google.com/spreadsheets/d/…" aria-describedby="urlHint"><small id="urlHint">貼上可編輯的單題學習單副本網址，包含欲使用的工作表分頁。</small></div>
+<div class="wide"><label for="teams">組別名稱</label><textarea id="teams" rows="2" required aria-describedby="teamsHint">A 組
+B 組</textarea><small id="teamsHint">每行一組。每組會取得獨立的登入碼。</small></div>
+<div class="actions wide"><button type="submit" class="primary">匯入並建立活動</button><button type="button" id="cancelCreate" class="secondary">取消</button></div></form></div>
+<div class="panel activity-switch"><label for="activities">我的活動</label><select id="activities"><option value="">選擇活動</option></select><span id="listNote" class="sub"></span></div>
+<section id="activityDetail" hidden><header class="activity-head"><div><span class="badge" id="stage"></span><h2 id="activityTitle"></h2><p id="sheetInfo" class="sub"></p></div>
+<div class="actions"><button class="primary" id="start" type="button" hidden>開始搶答</button><button class="danger" id="end" type="button" hidden>結束搶答</button></div></header>
+<div id="endConfirm" class="notice" hidden><p>結束後會向學生公布結果，並停止接受答案。</p><div class="actions"><button id="endYes" class="danger" type="button">確認結束</button><button id="endNo" class="secondary" type="button">繼續搶答</button></div></div>
+<div class="columns"><section class="panel"><h3>組別登入碼</h3><div id="roster" class="scroller"></div></section><section class="panel"><h3>作答紀錄</h3><div id="submissions" class="scroller"></div></section></div>
+<section id="resultsPanel" class="panel" hidden><h3>搶答結果</h3><div id="winners" class="scroller"></div><div class="actions"><button id="preview" type="button" class="secondary">預覽原學習單</button><button id="export" type="button" class="primary">寫回得勝答案</button></div>
+<div id="exportConfirm" class="notice" hidden><p>請其他編輯者暫停修改學習單，確認要將各題得勝答案寫回原表。</p><div class="actions"><button id="exportYes" type="button" class="primary">確認寫回</button><button id="exportNo" type="button" class="secondary">取消寫回</button></div></div>
+<div id="sheetPreview" hidden><h4 id="previewTitle"></h4><div id="grid" class="scroller"></div></div></section></section></section></main></body></html>
