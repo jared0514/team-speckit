@@ -22,6 +22,11 @@
 4. 在 Specify 階段把九個 .puml 放在 [diagrams/](../diagrams)，以 Java 21 / PlantUML 1.2026.10 的 -failfast2 與 -tpng 產出同名 PNG，之後才編寫 Plan。每個 feature 的設計有獨立 Git commit。
 5. 對照 [共用介面](contracts.md)，以 feature 的工作樹執行 setup-plan.ps1、setup-tasks.ps1、check-prerequisites.ps1，確認 FEATURE_DIR 指向正確子目錄。再從每項任務追蹤程式、測試與未完成的真人檢核。
 
+6. 在 001 先測題號、題文、作答表頭的定位，再將座標與原始格型別交給 002。002 以 SQLite 交易分配受理順序，學生查詢由伺服器依登入碼決定可見欄位。003 重讀同一分頁，逐格核對結構與原值後才整批回填。不同版面與重送測試用預先列明的格位核對整張練習表。
+7. FastAPI 將三個模組接到老師／學生頁；瀏覽器用各分頁的 sessionStorage 保存登入身分。主線驗收使用真正的應用程式工廠、SQLite、兩版持久化練習表與啟動入口。實體 Google 副本另以已連線帳號核對四格純文字和未動格；Desktop OAuth 的驗收結果獨立登記。
+
+分工原文請見 [產品負責人與主開發者](evidence/02-owner-transcript.md) 及 [主開發者與程式代理](evidence/04-developer-prompts.md)。驗收結果與操作起點請見 [Checkpoint](CHECKPOINT.md) 及 [README](../README.md)。
+
 ## 查閱 Git 歷史與接手
 
 在 team-speckit 的 PowerShell 使用：

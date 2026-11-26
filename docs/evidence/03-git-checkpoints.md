@@ -8,5 +8,10 @@
 | 002 Specify | 規格、需求檢核清單、三種 PlantUML 原檔與 PNG | 73a2e2d |
 | 003 Specify | 規格、需求檢核清單、三種 PlantUML 原檔與 PNG | 2c15123 |
 | 三功能規格會合 | 三個設計已整合至 main，未開始應用程式碼 | ac4f66e |
+| 各功能計畫 | 001、002、003 依序完成 Plan、Tasks 及 Analyze | 4eea59c、6dce36c、92b023c |
+| 001 實作與驗證 | 動態匯入、格型別與範圍測試、三圖對照 | d5b62d2、c0d3beb、64d1623 |
+| 002 實作與驗證 | 並行受理、權限投影、截止後原收據 | 7421d6f、88a7462 |
+| 003 實作與驗證 | 衝突預檢、回填、重送、三圖對照 | 1f13952、0eb014b |
+| 主線 | 三個模組、老師學生網頁、跨功能驗收及第二層代理指令 | 4b34913、2a6e103 |
 
-下一個斷點是三個分支的 Plan/Tasks/Analyze。用 git log --all 找到比本表更新的提交，再以 docs/CHECKPOINT.md 與測試重跑確認狀態。
+後續基線進度以 [Checkpoint](../CHECKPOINT.md) 最新一節為準。完整提交圖可用 `git --no-pager log --graph --all --oneline --decorate` 查閱。
