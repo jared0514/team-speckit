@@ -5,6 +5,7 @@ import re
 import threading
 from dataclasses import dataclass, field
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
@@ -66,7 +67,7 @@ def parse_notes(snapshot: SheetSnapshot) -> dict:
         ident = ident.strip()
         if not (ident or prompt.strip() or answer.strip()):
             continue
-        if not ident or not prompt.strip() or re.fullmatch(r"[（(]\s*\d+\s*[）)]", answer.strip()):
+        if not ident or not prompt.strip():
             raise AppError(422, f"第 {index + 1} 列無法對應單題。請確認題號及題目完整，並使用單題版學習單。")
         if ident in seen:
             raise AppError(422, f"第 {index + 1} 列題號重複，請為各題設定不同題號。")
@@ -82,6 +83,8 @@ def parse_notes(snapshot: SheetSnapshot) -> dict:
 
 
 def _google_reference(reference):
+    if not isinstance(reference, str):
+        raise AppError(422, "請貼上 Google Sheets 試算表的完整 HTTPS 網址。")
     try:
         url = urlsplit(reference)
     except (ValueError, TypeError, AttributeError):
@@ -148,12 +151,15 @@ class SheetGateway:
     @staticmethod
     def _save_demo(path, data):
         path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = path.with_suffix(f".{uuid4().hex}.tmp")
+        temporary = None
         try:
-            temporary.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as file:
+                temporary = Path(file.name)
+                json.dump(data, file, ensure_ascii=False)
             temporary.replace(path)
         finally:
-            temporary.unlink(missing_ok=True)
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
 
     def new_demo(self, layout: str) -> str:
         data = _demo_grid(layout)
