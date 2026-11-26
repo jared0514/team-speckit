@@ -5,7 +5,7 @@
 2026-11-26。可重現的基本功能程式版為 main `2a6e103`，三個 feature 的實作均已整合。乾淨 Git 快照 `4263d3c` 在既有 venv 中重跑 **78 passed**，含匯入 33、搶答 11、回填 30、跨功能 HTTP 4。另以正常 `run.py` 啟動確認三個頁面及靜態資源回應 200，成功建立六題、兩組活動。
 
 - **Google 已通過。** 使用者在本機 PowerShell 完成桌面 OAuth，以專案程式直連 Google，六題與三題兩份表各驗兩組，首次各寫兩格，重送各新增零格，兩張臨時分頁均已清除。主代理已核對落盤的三行輸出。[證據](evidence/sheets-qa.md)
-- **規格與程式。** 憲章、三個 feature 的 spec／plan／tasks／契約、九份 PlantUML 及九張 PNG 均在 Git。001 任務已結清。002 的 T011 保留三個瀏覽器視角的操作與同步實測，003 的 T307 保留唯讀帳號及真人驗收。課程的跨組確認、影片、提交由組員決定。
+- **規格與程式。** 憲章、三個 feature 的 spec／plan／tasks／契約、九份 PlantUML 及九張 PNG 均在 Git。001 任務已結清。002 的 T011 保留三個瀏覽器視角的操作與同步實測，[瀏覽器驗收紀錄](evidence/browser-qa.md) 已記錄嘗試與限制。003 的 T307 保留唯讀帳號及真人驗收。課程的跨組確認、影片、提交由組員決定。
 - **恢復位置。** 先讀 [Session 上下文](SESSION.md) 和 [產品負責人決議](evidence/02-owner-transcript.md)，再用 `git --no-pager log -1 --oneline` 查最新交接提交。要重現本輪可依 [README](../README.md) 啟動或執行 `.\.venv\Scripts\python.exe -m pytest -q`。本輪在此停下，下一步是與使用者討論。
 
 ## CP04 · 三個功能已合入主線
