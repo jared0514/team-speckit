@@ -17,3 +17,5 @@
 - [x] T305 [US1] 於整合 repo 依 quickstart.md 操作 main.py 的 API，驗證未結束、學生、外場均不能匯出；結束後三個合法視角得勝結果一致。依賴 001、002、Web（R-01、R-03～R-06）。
 - [x] T306 [US2] 以真的 Store + SheetGateway 整合兩種練習版面，依 spec 及圖表核對匯出前後。證據寫入本功能 converge.md 或專案測試報告（R-07）。
 - [ ] T307 [US3] 真人在有編輯權限的 Google 測試副本完成回填；另核對只讀權限拒絕及不同版面。記錄實際執行時間與結果。依賴 Google 帳號、使用者操作與 T305、T306（R-02、R-07）。
+
+T307 部分完成。2026-11-26 使用者已從 Windows PowerShell 以 Desktop OAuth 執行專案直連測試，六題、位移三題共四個目標格通過。唯讀帳號的實際拒寫與真人畫面操作仍待驗。[原始輸出與環境](../../docs/evidence/sheets-qa.md)

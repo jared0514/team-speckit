@@ -87,3 +87,7 @@
 ### 20 · /root/verification
 
 main 已合入 001 修復、002、003 三份程式，目前 a05915e，可以跑 Web 與瀏覽器測試。前端及腳本交給你核驗後通知我。
+
+### 21 · /root/verification
+
+已收到 Windows 本機的真實 Google Sheets 雙表 PASS。請就你實際完成的瀏覽器嘗試寫完 docs/evidence/browser-qa.md 並回報；若替代入口不能使用，這輪在文件標為待 GUI 驗證即可停止。勿等待新授權。

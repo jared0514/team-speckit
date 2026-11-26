@@ -14,3 +14,9 @@
 - Google 桌面用戶端存放於本機 `.secrets/credentials.json`。Google 同意需使用者本人操作；`.secrets/token.json` 僅在成功授權後生成。把桌面 OAuth、Google 連接工具、兩份本機練習表、自動化與真人驗收分別記錄。
 
 Git 可用 `git --no-pager log --graph --oneline --decorate --all` 檢視。課程憑證、老師金鑰及各組登入碼只留本機。
+
+## 結束時的交接
+
+基本功能撰寫本輪結束。產品負責人第 13 段作出可停止的決議。決議之後，使用者排除 Google 的 403，完成桌面同意並在本機跑完六題、三題兩場實表驗收。主代理已與本機測試輸出逐行核對。[真實 Google 實測](evidence/sheets-qa.md) · [主線 78 項檢驗](evidence/core-tests.md) · [主代理給各功能代理的原文](evidence/04-developer-prompts.md)。
+
+下次開啟 Session，先與使用者討論驗收或下一迭代的範圍。三視角 GUI 和真人驗收、唯讀帳號實測、跨組確認與錄影交件各自留有待辦。

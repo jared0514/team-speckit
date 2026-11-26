@@ -28,3 +28,17 @@
 ## 驗收邊界與待辦
 
 這筆紀錄的執行者是代理，操作途徑是 Google Sheets 已連線帳號。使用者的桌面 OAuth、專案 FastAPI 經 `SheetGateway` 直連 Google 的全程回填、唯讀帳號拒寫及真人三視角驗收需分別留證。此步完成時本機尚無 `.secrets/token.json`。測試未經本機轉送服務，並以 Google 回傳的儲存格資料驗證結果。
+
+## 後續實測 · 桌面 OAuth 與專案直連通過
+
+2026-11-26，使用者在自己的 Windows PowerShell 執行 `authorize.py`，完成 Google 同意。主代理核對本機已生成且可載入的 token，接著由使用者從同一個 PowerShell 執行 `tools/verify_google.py`。主代理讀取 `.runtime/google-qa.txt`，其三行與使用者回報完全相同：
+
+~~~text
+PASS: 6 questions, two student teams, two exact cells, all formats preserved, repeat 0 writes.
+PASS: 3 questions, two student teams, two exact cells, all formats preserved, repeat 0 writes.
+Removed 2 test tabs.
+~~~
+
+這次測到專案自己的 FastAPI、Store 和 SheetGateway。兩張表均由兩組登入、送答、結束並確認勝方，再以桌面 OAuth 對 Google 寫入和讀回。原版目標 G5/G7，位移版目標 D8/D10；每份首次匯出為 2 格，重送為 0 格。測試逐格比對輸入值、使用者設定的格式、註記及合併範圍，等號開頭的答案維持文字。程式已清理該次建立的兩張分頁。可重跑命令見 [README](../../README.md)。
+
+Codex 受管終端使用同份有效 token 連線時，底層曾在收到 HTTP 回應前回傳 PermissionError 13。上述成功操作由使用者本機網路完成。唯讀帳號拒寫仍只有替身驗證，三個瀏覽器視角的真人操作仍待驗。
